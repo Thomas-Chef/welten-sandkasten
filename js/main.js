@@ -1,0 +1,33 @@
+// Start, Speichern und Hauptschleife
+let DB = null; const mem = {};
+const dbReady = new Promise(r => { try { const q = indexedDB.open('weltensandkasten', 1); q.onupgradeneeded = () => q.result.createObjectStore('s'); q.onsuccess = () => { DB = q.result; r(); }; q.onerror = () => r(); q.onblocked = () => r(); setTimeout(r, 1500); } catch (_) { r(); } });
+const store = (k, v) => new Promise(r => { mem[k] = v; if (!DB) return r(false); try { const t = DB.transaction('s', 'readwrite'); v === null ? t.objectStore('s').delete(k) : t.objectStore('s').put(v, k); t.oncomplete = () => r(true); t.onerror = t.onabort = () => r(false); } catch (_) { r(false); } });
+const fetchS = k => new Promise(r => { if (!DB) return r(mem[k]); try { const q = DB.transaction('s').objectStore('s').get(k); q.onsuccess = () => r(q.result ?? mem[k]); q.onerror = () => r(mem[k]); } catch (_) { r(mem[k]); } });
+const pack = () => { const s = saveWorld(); s.cam = { x: cam.x, y: cam.y, z: cam.z }; s.saved = Date.now(); return JSON.parse(JSON.stringify(s)); };
+async function saveTo(k) { return saveSlot(k); }
+const prefs = () => store('prefs', { sound: UI.sound, calm, names: showNames, msgs: MSGS, mode: UI.mode, tasks: UI.tasks, tut: UI.tut });
+function afterWorld() { D = null; TALK = null; drawTalk(); UNDO.length = 0; sel = null; follow = 0; UI.bEp = null; endControlUI(); W.ctl = 0; $('insp').hidden = true; crC.clear(); resetRender(); slowT = 0; recount(); regrid(); modeUI(); drawTop(); modTick(); }
+function fitCam() { const f = W.focus || [W.w / 2, W.h / 2]; cam.x = f[0]; cam.y = f[1]; cam.z = VW < 600 ? 1.5 : 2; }
+function startWorld(c) { c.mode ??= UI.mode || 'mittel'; createWorld(c); if (UI.tut) W.qi.leicht = 99; if (c.kamp) W.kamp = c.kamp; if (c.regeln) Object.assign(W.rules, c.regeln); for (let k = 0; k < 120; k++) simStep(.1); if (!W.towns.length) { UI.tab = 'sp'; UI.chip.sp = 'Völker'; } afterWorld(); fitCam(); UI.tool = null; drawTabs(); drawTray(); if (!W.towns.length && !W.land && $('modal').hidden) toast('Hier lebt noch kein Volk. Wähle unten eins aus und setze ein paar Bewohner ab.'); }
+function openWorld(s) { loadWorld(s); afterWorld(); if (s.cam) Object.assign(cam, s.cam); else fitCam(); }
+const downloadsCap = window.claude?.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+function resize() { DPR = Math.min(2, window.devicePixelRatio || 1); VW = innerWidth; VH = innerHeight; cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR); }
+let last = 0, acc = 0, uiT = 0, saveT = 60, simCost = 2;
+function loop(t) {
+  requestAnimationFrame(loop); const dt = Math.min(.1, (t - last) / 1000 || 0); last = t; if (!W || document.hidden) return; const paused = !$('modal').hidden || !$('story').hidden; keysTick(dt); document.body.classList.toggle('drin', !!D); if (D) { if (!paused) dungeonTick(dt); if (D) { dungeonRender(dt); if ((uiT -= dt) <= 0) { uiT = .2; $('cInfo').replaceChildren(h('b', { class: 'px', style: 'font-size:17px' }, D.innen ? D.n + (D.etagen > 1 ? `, ${D.floor > 1 ? `Stock ${D.floor - 1}` : 'Erdgeschoss'}` : '') : `${DL(D.kind).n}, Stockwerk ${D.floor}`), bar('Leben', D.c.hp, D.c.S.hp, '#6ac04a'), h('div', { class: 'mut' }, D.innen ? `${D.ng.length} Leute hier` : `${D.gold} Gold, ${D.mon.length} Gegner übrig`)); } } return; } if (!paused) holdTick(dt);
+  if (UI.speed && !paused) { acc += dt * UI.speed; const st = UI.speed > 1 ? .1 : .034, t0 = performance.now(); let n = 0; while (acc >= st) { simStep(st); acc -= st; n++; if (performance.now() - t0 > 22) { acc = 0; break; } } }
+  render(dt); if ((uiT -= dt) <= 0) { uiT = .5; drawTop(); modTick(); if (sel) drawInsp(); if (W.ctl) drawCtl(); else if (!$('ctl').hidden) endControlUI(); } if ((saveT -= dt) <= 0) { saveT = 60; saveTo('auto'); }
+}
+async function boot(data) {
+  cv = $('map'); g = cv.getContext('2d'); resize(); addEventListener('resize', resize); $('bMenu').append(gi('menu', '#6a4c3c')); $('bMenu').onclick = openMenu; $('info').onclick = openMenu; $('sClose').append(gi('x')); $('sClose').onclick = closeModal; $('modal').addEventListener('pointerdown', e => { if (e.target === $('modal')) closeModal(); });
+  calm = matchMedia('(prefers-reduced-motion: reduce)').matches; await dbReady; const P = await fetchS('prefs'); if (P) { UI.sound = P.sound; calm = P.calm; if (P.names !== undefined) showNames = P.names; if (P.mode) UI.mode = P.mode; UI.tut = P.tut; if (P.tasks !== undefined) UI.tasks = P.tasks; if (P.msgs) { Object.assign(MSGS.lv, P.msgs.lv); MSGS.max = P.msgs.max || 3; MSGS.sec = P.msgs.sec || 4; } } KSTAND = await fetchS('kampagnen') || {}; addCustom(await fetchS('custom')); for (const s of CUSTOM.species) if (s.plan === 'human' && !RACES.includes(s.name)) RACES.push(s.name);
+  let ok = false; const s = data?.w ? data.w : await fetchS('w_auto'); if (s) try { openWorld(s); ok = true; } catch (_) { ok = false; }
+  const neu = !ok && !UI.mode; if (neu) UI.mode = 'leicht'; if (!ok) { const c = randCfg(); Object.assign(c, { ep: 4, civs: ['Mensch'], shape: 'kontinent', sea: .42, w: 128, h: 96, name: 'Aurenland' }); startWorld(c); }
+  drawTabs(); drawTray(); drawSpeed(); drawSide(); drawTop(); requestAnimationFrame(loop); document.fonts?.ready.then(() => { });
+  if (ok && !UI.mode) { UI.mode = mode(); prefs(); toast('Neu: Im Menü unter „Spielmodus“ wählst du Anfänger, Fortgeschritten oder Profi.'); }
+  const hallo = () => modal('Willkommen im Weltensandkasten', [h('p', {}, 'Vor dir liegt Aurenland, eine Welt im Mittelalter. Noch gibt es hier kein einziges Dorf. Wähle unten unter „Wesen“ ein Volk und setze ein paar Bewohner ab: Sie gründen selbst eine Siedlung, die mit der Zeit zur Stadt wächst.'), h('h3', { style: 'margin:10px 0 6px' }, 'Wie möchtest du spielen?'), modeCards(mode(), k => { setMode(k); hallo(); }), h('div', { class: 'row', style: 'margin-top:12px' }, btn('Losspielen', closeModal, ''), btn('Eigene Welt erschaffen', openCreate), btn('So wird gespielt', openHelp)), h('div', { class: 'sec' }, h('h3', {}, 'Schon eine Welt gesichert?'), h('div', { class: 'row' }, dateiKnopf('wFile0'), btn('Aus Text laden', openText)), fluechtig() ? h('p', { class: 'mut', id: 'flHallo' }, FL_TXT) : null)]); if (!ok) { hallo(); prefs(); }
+}
+window.claude?.hot?.snapshot?.(() => W ? { w: pack() } : {}); addEventListener('visibilitychange', () => { if (document.hidden && W) saveTo('auto'); });
+if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
+dbReady.then(() => { if (DB) try { navigator.storage?.persist?.().catch(() => { }); } catch (_) { /* nicht verfügbar */ } });
+addEventListener('pagehide', () => { if (W) saveTo('auto'); });
