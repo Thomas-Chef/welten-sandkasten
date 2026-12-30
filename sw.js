@@ -1,6 +1,6 @@
 // Von bauen.js erzeugt. Hält das ganze Spiel offline bereit. Eine neue Fassung wird erst
 // vollständig geladen und geprüft, dann übernimmt sie, sobald app.js es erlaubt.
-const FASSUNG = '0954d2e180269f80', DATEIEN = {
+const FASSUNG = '332aee8285b4c69e', DATEIEN = {
  "js/anlagen.js": "c6855dbca199d57a",
  "js/bahn.js": "6c544fd33dd04a20",
  "js/bauplan.js": "e5e1a015ef05d603",
@@ -54,15 +54,16 @@ const FASSUNG = '0954d2e180269f80', DATEIEN = {
  "schrift/pixelify.woff2": "4a5633a0c9c1b73a",
  "manifest.webmanifest": "88b7816f80e12b03",
  "css/schrift.css": "24d3d1fcc31cb1e0",
- "js/app.js": "5c159435911e3ec6",
- "index.html": "e1dac1bb39f40be6"
+ "js/app.js": "0a891dd6aea1b296",
+ "index.html": "20f71560fd490018"
 };
 const VOR = 'welten-', LAGER = VOR + FASSUNG, WURZEL = new URL('./', self.location).pathname;
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function hole(f, soll) {
-  const r = await fetch(`${WURZEL}${f}?v=${soll}`, { cache: 'reload' }); if (!r.ok) throw new Error(f + ' ' + r.status);
-  if (!hex(await crypto.subtle.digest('SHA-256', await r.clone().arrayBuffer())).startsWith(soll)) throw new Error(f + ' passt nicht zur Fassung');
-  return r;
+  // Startseite ohne Dateinamen holen: Cloudflare leitet index.html um, und umgeleitete Antworten nimmt der Browser als Seite nicht an
+  const r = await fetch(`${WURZEL}${f === 'index.html' ? '' : f}?v=${soll}`, { cache: 'reload' }); if (!r.ok) throw new Error(f + ' ' + r.status);
+  const b = await r.arrayBuffer(); if (!hex(await crypto.subtle.digest('SHA-256', b)).startsWith(soll)) throw new Error(f + ' passt nicht zur Fassung');
+  return new Response(b, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } });
 }
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(LAGER);
