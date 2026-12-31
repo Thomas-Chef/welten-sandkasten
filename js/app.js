@@ -1,6 +1,6 @@
 // Nur in der Fassung mit eigener Internetadresse: Home-Bildschirm, Updates und Dateien.
 // Wird von bauen.js direkt vor main.js eingebunden und nutzt die Funktionen des Spiels.
-const APP = { fassung: '24824f30a50e255e', stand: '31.12.2026, 16:33', reg: null, laedt: false, frisch: performance.now(), frage: null };
+const APP = { fassung: 'c5d3f02de5c538c0', stand: '31.12.2026, 16:46', reg: null, laedt: false, frisch: performance.now(), frage: null };
 const alsApp = () => navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some(m => matchMedia(`(display-mode: ${m})`).matches);
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1;
 const merk = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) { /* gesperrt */ } } };
@@ -61,5 +61,15 @@ function appHilfe() {
 }
 if (IOS && !alsApp() && !merk.get('appHinweis')) appHilfe();
 
+/* ---------- Demo-Video: liegt in demo/, braucht Internet und kommt nicht in den Offline-Speicher ---------- */
+function openDemo() {
+  const v = h('video', { controls: true, preload: 'none', style: 'display:block;margin:0 auto;max-width:100%;height:min(68vh,960px);aspect-ratio:9/16;background:#0b2836' }); v.setAttribute('playsinline', ''); v.poster = 'demo/bild.jpg'; v.src = 'demo/demo.mp4';
+  const f = h('p', { class: 'mut', role: 'status' }); v.addEventListener('error', () => { f.textContent = 'Das Video lässt sich gerade nicht laden. Dafür brauchst du Internet.'; });
+  // Spielmusik schweigt, solange das Video läuft
+  v.addEventListener('play', () => { if (typeof MU === 'undefined' || !MU.an) return; MU.an = false; const u = setInterval(() => { if (v.isConnected && !v.paused && !v.ended && !v.closest('[hidden]')) return; clearInterval(u); v.pause(); MU.an = true; }, 200); });
+  modal('Demo-Video', [v, f]);
+}
+{ const alt = modal; modal = function (titel, ...a) { const r = alt(titel, ...a); if (/^Willkommen/.test(titel)) $('sbody').querySelector('.row')?.append(btn('Demo-Video ansehen', openDemo)); return r; }; }
+
 /* ---------- Menü ---------- */
-{ const alt = openMenu; openMenu = function (...a) { const r = alt(...a); $('sbody').append(h('div', { class: 'sec', id: 'apMenue' }, h('h3', {}, 'App'), h('div', { class: 'row' }, ...[alsApp() ? null : btn('Als App einrichten', appHilfe), btn('Nach Update suchen', updateKnopf)].filter(Boolean)), h('p', { class: 'mut' }, `Fassung vom ${APP.stand}`))); return r; }; }
+{ const alt = openMenu; openMenu = function (...a) { const r = alt(...a); $('sbody').append(h('div', { class: 'sec', id: 'apMenue' }, h('h3', {}, 'App'), h('div', { class: 'row' }, ...[alsApp() ? null : btn('Als App einrichten', appHilfe), btn('Nach Update suchen', updateKnopf), btn('Demo-Video', openDemo)].filter(Boolean)), h('p', { class: 'mut' }, `Fassung vom ${APP.stand}`))); return r; }; }

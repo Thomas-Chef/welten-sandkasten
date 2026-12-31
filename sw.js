@@ -1,6 +1,6 @@
 // Von bauen.js erzeugt. Hält das ganze Spiel offline bereit. Eine neue Fassung wird erst
 // vollständig geladen und geprüft, dann übernimmt sie, sobald app.js es erlaubt.
-const FASSUNG = '24824f30a50e255e', DATEIEN = {
+const FASSUNG = 'c5d3f02de5c538c0', DATEIEN = {
  "js/anlagen.js": "61ad9434280ff4ba",
  "js/auftraege.js": "24d8626b7f02d97c",
  "js/bahn.js": "6c544fd33dd04a20",
@@ -67,8 +67,8 @@ const FASSUNG = '24824f30a50e255e', DATEIEN = {
  "schrift/pixelify.woff2": "4a5633a0c9c1b73a",
  "manifest.webmanifest": "88b7816f80e12b03",
  "css/schrift.css": "24d3d1fcc31cb1e0",
- "js/app.js": "e6a5906ed7f12568",
- "index.html": "ff2f58c53ce3f6fa"
+ "js/app.js": "ccc9ed68b42b64e9",
+ "index.html": "da6aa7fe542e0fcf"
 };
 const VOR = 'welten-', LAGER = VOR + FASSUNG, WURZEL = new URL('./', self.location).pathname;
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
