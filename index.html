@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Welten-Sandkasten</title>
-<meta name="description" content="Pixelgrafik-Göttersimulation auf Deutsch, von oben gesehen, ähnlich wie WorldBox. Man erzeugt zufällige Welten mit 20 Biomen und 9 Zeitaltern, setzt über 500 Lebewesen, Fahrzeuge, Pflanzen, Wetter und Gebäude, formt das Land und wirkt über 180 Kräfte. Völker gründen Reiche und Religionen, belagern Städte, bauen Burgen und jagen Piraten. Man kann Tiere und Menschen selbst steuern, als König regieren, Dungeons erkunden und eigene Kräfte, Gegenstände, Eigenschaften und Wesen bauen.">
+<meta name="description" content="Pixelgrafik-Göttersimulation auf Deutsch, von oben gesehen, ähnlich wie WorldBox. Man erzeugt zufällige Welten mit 20 Biomen und 9 Zeitaltern oder spielt auf der Erde und auf 49 Ländern Europas als eigene Karten, setzt über 500 Lebewesen, Fahrzeuge, Pflanzen, Wetter und Gebäude, formt das Land und wirkt über 180 Kräfte. Völker gründen Reiche und Religionen, belagern Städte, bauen Burgen und jagen Piraten. Man kann Tiere und Menschen selbst steuern, als König regieren, Dungeons erkunden und eigene Kräfte, Gegenstände, Eigenschaften und Wesen bauen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="stylesheet" href="css/schrift.css?v=24d3d1fcc31cb1e0">
-<link rel="stylesheet" href="css/style.css?v=07fca26972167d51">
+<link rel="stylesheet" href="css/style.css?v=8330940a51bc3b39">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="symbole/symbol-32.png">
 <link rel="apple-touch-icon" href="symbole/symbol-180.png">
@@ -46,16 +46,16 @@
 <script src="js/tiere.js?v=ca8f4481ef92f1b5"></script>
 <script src="js/neuland.js?v=c88ba2ce82e75516"></script>
 <script src="js/wesen.js?v=6afc00e6c74d49ad"></script>
-<script src="js/geo.js?v=1bdef538e62e0aca"></script>
-<script src="js/world.js?v=eb76a13573d47e73"></script>
-<script src="js/sim.js?v=1d710c70d13dd519"></script>
+<script src="js/geo.js?v=38da767068aaca29"></script>
+<script src="js/world.js?v=4598f17f6cfaf228"></script>
+<script src="js/sim.js?v=b6fa4d5827cb0da5"></script>
 <script src="js/epochen.js?v=907dbb9fcd464a09"></script>
 <script src="js/politics.js?v=f638452f85e35364"></script>
-<script src="js/extras.js?v=d083251af498ed54"></script>
-<script src="js/siege.js?v=20670da389e75870"></script>
-<script src="js/society.js?v=f1bfc6b8a818f185"></script>
+<script src="js/extras.js?v=a9562fe751f25ce9"></script>
+<script src="js/siege.js?v=318ee0d287a3d980"></script>
+<script src="js/society.js?v=d896a71bc71eaa44"></script>
 <script src="js/culture.js?v=b6d38d5e955952ca"></script>
-<script src="js/anlagen.js?v=c6855dbca199d57a"></script>
+<script src="js/anlagen.js?v=61ad9434280ff4ba"></script>
 <script src="js/bahn.js?v=6c544fd33dd04a20"></script>
 <script src="js/krieg.js?v=afb881c8999f59c2"></script>
 <script src="js/wirtschaft.js?v=54487fafc05825dd"></script>
@@ -64,26 +64,34 @@
 <script src="js/kalterkrieg.js?v=8792517d708b5d44"></script>
 <script src="js/burgen.js?v=2b3301a0eb1dfd47"></script>
 <script src="js/bauplan.js?v=e5e1a015ef05d603"></script>
-<script src="js/render.js?v=6936dec35f3345ea"></script>
+<script src="js/render.js?v=7de1457a4ed9882d"></script>
+<script src="js/texturen.js?v=408265805827732f"></script>
 <script src="js/platz.js?v=d712bf7f04a22c0c"></script>
-<script src="js/fahrzeuge.js?v=bf97fa2d8096b9ca"></script>
+<script src="js/europa-daten.js?v=677e5cccb82f19d4"></script>
+<script src="js/europa.js?v=d2fa1eb85624bc6e"></script>
+<script src="js/stadtplan.js?v=c35fb078765cace8"></script>
+<script src="js/viertel.js?v=7d1c7c328a83da67"></script>
+<script src="js/fahrzeuge.js?v=06151458c80ced6d"></script>
 <script src="js/dungeon.js?v=fa02834464669113"></script>
 <script src="js/innen.js?v=ac67c7f7f2ee0cc6"></script>
 <script src="js/monumente.js?v=ed34d4a0ba7d4cc4"></script>
 <script src="js/verliese.js?v=18a95245bc9f4b6c"></script>
 <script src="js/zeitraum.js?v=bd8876def8c00faa"></script>
 <script src="js/medien.js?v=ec4f64a055ee72f0"></script>
+<script src="js/siedeln.js?v=c5219ec479e47ef6"></script>
+<script src="js/bauten3.js?v=190dfc7a883b4e6c"></script>
 <script src="js/tools.js?v=e0b461c29b9bbe14"></script>
-<script src="js/ui.js?v=8f15d70e43b32662"></script>
+<script src="js/ui.js?v=434078b2c9b212b7"></script>
 <script src="js/bosse.js?v=ce13806120fe43e0"></script>
 <script src="js/editors.js?v=81a5c86da1608dea"></script>
 <script src="js/settings.js?v=d8d112450836af9a"></script>
 <script src="js/sichern.js?v=440fde0cec7d2624"></script>
-<script src="js/kampagne.js?v=01504e77c7182705"></script>
+<script src="js/kampagne.js?v=b159b71f96392d98"></script>
 <script src="js/modus.js?v=d72d401858006fa8"></script>
 <script src="js/forschung.js?v=5b37c635807c9711"></script>
 <script src="js/tutorial.js?v=e2e1932e92a21b0f"></script>
-<script src="js/app.js?v=0a891dd6aea1b296"></script>
+<script src="js/auftraege.js?v=24d8626b7f02d97c"></script>
+<script src="js/app.js?v=eb61660cae98bded"></script>
 <script src="js/main.js?v=f20e80d57e6a4750"></script>
 </body>
 </html>

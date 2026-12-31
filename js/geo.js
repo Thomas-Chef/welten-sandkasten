@@ -27,7 +27,7 @@ const GEO_N = { erde: 'Die ganze Erde', europa: 'Europa', afrika: 'Afrika', asie
 const GEO_REG = { europa: 'eu', afrika: 'af', nordamerika: 'am', suedamerika: 'am', australien: 'au' };
 // Weltgegend eines Feldes, damit Kulturen auf der Erde am richtigen Ort entstehen
 function regionAt(x, y) {
-  const k = W.cfg?.shape; if (!GEO[k]) return ''; if (GEO_REG[k]) return GEO_REG[k]; const [lo, la] = geoLL(k, (x + .5) / W.w, (y + .5) / W.h);
+  const k = W.cfg?.shape; if (euK(k)) return ['tr', 'ge', 'am', 'az'].includes(k.slice(3)) ? 'or' : 'eu'; if (!GEO[k]) return ''; if (GEO_REG[k]) return GEO_REG[k]; const [lo, la] = geoLL(k, (x + .5) / W.w, (y + .5) / W.h);
   if (la < -58) return ''; if (lo < -28 || lo > 188) return 'am'; if (lo > 108 && la < -9) return 'au'; if (lo < 60 && la < 37 && lo > 34 || lo < 63 && lo > 44 && la < 40) return 'or'; if (lo < 52 && la < 37) return 'af'; if (lo < 58) return 'eu'; if (lo < 92 && la < 30) return 'in'; return 'as';
 }
 // Urkontinente und erdachte Formen als Vielecke (0..1)
@@ -41,9 +41,11 @@ const MASK = {
   atlantis: (u, v) => { const x = (u - .5) * 1.33, y = v - .5, d = Math.hypot(x, y); return d < .1 || d > .16 && d < .25 || d > .32 && d < .44 || d < .44 && Math.abs(y) < .022; },
   herz: (u, v) => { const x = (u - .5) * 2.95, y = (.47 - v) * 2.75; return (x * x + y * y - 1) ** 3 - x * x * y * y * y < 0; },
 };
-const isMask = k => !!(GEO[k] || MASK[k]);
+const isMask = k => !!(GEO[k] || MASK[k] || euK(k));
 let landGitterNeu = null; // Länderkarte der zuletzt erzeugten Welt
+const euK = k => typeof k === 'string' && k.startsWith('eu_') && typeof EU !== 'undefined' && EU[k.slice(3)];
 function genMask(o) {
+  if (euK(o.shape)) return genEuropa(o);
   const { w, h, seed } = o, n = w * h, N = noiseFn(seed * 7919 | 0), H = new Float32Array(n), bio = new Uint8Array(n), geo = !!GEO[o.shape], land = new Uint8Array(n), f = 5 / Math.min(w, h), al = BIOMES.map((b, i) => i).filter(i => o.biomes[i]), normal = al.filter(i => i !== BI.b && i !== BI.v && i !== BI.p), am = geo ? 1.4 : 5;
   const LG = o.land ? landGitterNeu = landGitter(o) : null; if (LG) for (let i = 0; i < n; i++) land[i] = LG[i] ? 1 : 0; else for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = (x + .5 + (N(x, y, f * 4, 5, 3) - .5) * am) / w, v = (y + .5 + (N(x, y, f * 4, 6, 3) - .5) * am) / h; land[y * w + x] = geo ? geoLand(o.shape, u, v) > .47 ? 1 : 0 : MASK[o.shape](u, v) ? 1 : 0; }
   // Abstand zur Küste

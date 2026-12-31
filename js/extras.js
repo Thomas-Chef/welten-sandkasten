@@ -50,11 +50,11 @@ Artillerie|katapult|7|#5f6f44|6|l|220|95|11|1.2|kampf
 Plasmageschütz|katapult|7|#8fd8d2|7|l|300|120|11|1.6|kampf
 Versorgungswagen|planwagen|5|#8a6a44|0123458|l|170|0|0|1.6|eskorte
 Versorgungslaster|laster|6|#5f6f44|67|l|240|0|0|2|eskorte
-Langschiff|segler|6|#8a5f38|234|w|220|14|3|1.9|kampf
-Handelsschiff|segler|7|#a8703f|2348|w|240|0|0|1.7|handel
-Piratenschiff|segler|7|#4a3426|0123458|w|300|24|5|2|pirat
-Piratenkutter|dampfer|6|#3a3440|67|w|340|40|6|2.4|pirat
-Kriegsgaleone|segler|8|#6b4526|458|w|420|40|6|1.7|kampf
+Langschiff|segler|6|#8a5f38|4|w|220|14|3|1.9|kampf
+Handelsschiff|segler|7|#a8703f|58|w|240|0|0|1.7|handel
+Piratenschiff|segler|7|#4a3426|5|w|300|24|5|2|pirat
+Piratenkutter|dampfer|6|#3a3440|6|w|340|40|6|2.4|pirat
+Kriegsgaleone|segler|8|#6b4526|58|w|420|40|6|1.7|kampf
 Heißluftballon|ballon|6|#e2552f|45|a|90|0|0|1.3|zivil
 Zeppelin|zeppelin|9|#c4b89a|56|a|380|45|3|1.5|kampf
 Dampfwagen|auto|4|#6f6b76|5|l|130|0|0|1.8|handel
@@ -70,7 +70,7 @@ Panzer|panzer|7|#5f6f44|6|l|600|75|7|1.6|kampf
 Hubschrauber|hub|6|#56653c|6|a|240|32|6|3|kampf
 Kampfjet|jet|7|#8a96a0|6|a|260|55|7|5|kampf
 Bomber|jet|9|#5a6450|6|a|380|95|2|3.2|kampf
-Frachtschiff|dampfer|8|#4f6f8a|67|w|480|0|0|2|handel
+Frachtschiff|dampfer|8|#4f6f8a|6|w|480|0|0|2|handel
 Kriegsschiff|dampfer|9|#7a8690|6|w|800|80|9|2|kampf
 U-Boot|uboot|7|#3f4a54|67|w|420|75|6|2|kampf
 Schwebepanzer|schwebe|7|#5a7a84|7|l|800|105|8|2.4|kampf
@@ -79,7 +79,23 @@ Schwebetaxi|schwebe|4|#ffd24a|7|l|140|0|0|3.6|zivil
 Raumfrachter|zeppelin|9|#a9bcc4|7|a|600|0|0|2|handel
 Himmelsschiff|flugschiff|9|#8a5f38|8|a|460|55|6|2|kampf
 Zauberteppich|teppich|4|#a04ad0|8|a|90|0|0|3|zivil
-Golemwagen|panzer|7|#8f8b84|8|l|700|60|3|1.2|kampf`;
+Golemwagen|panzer|7|#8f8b84|8|l|700|60|3|1.2|kampf
+Einbaum|segler|4|#8a5f38|01|w|70|0|0|1.3|handel
+Kriegskanu|segler|5|#7a4a2c|01|w|110|9|2|1.6|kampf
+Räuberfloß|segler|5|#6b4a30|012|w|130|11|2|1.5|pirat
+Papyrusbarke|segler|6|#d8b860|2|w|160|0|0|1.5|handel
+Rudergaleere|segler|6|#a8703f|2|w|220|18|3|1.8|kampf
+Corbita|segler|7|#b07a44|3|w|240|0|0|1.6|handel
+Trireme|segler|8|#a86a3a|3|w|330|28|3|2.1|kampf
+Liburne|segler|7|#5a3a2a|3|w|260|22|3|2.2|pirat
+Handelskogge|segler|7|#a8703f|4|w|270|0|0|1.6|handel
+Kriegskogge|segler|7|#8a5a34|4|w|340|30|5|1.7|kampf
+Freibeuterkogge|segler|7|#4a3426|4|w|290|24|4|1.9|pirat
+Dampffrachter|dampfer|8|#5a4a48|5|w|380|0|0|1.8|handel
+Frachtgleiter|dampfer|8|#c8dcdc|7|w|600|0|0|2.8|handel
+Schwebekreuzer|dampfer|9|#8fb0b8|7|w|950|95|9|2.6|kampf
+Piratengleiter|dampfer|7|#3a3440|7|w|420|50|7|3|pirat
+Geisterschiff|segler|8|#4a5a5a|8|w|380|32|5|2.1|pirat`;
 for (const l of FANTASY.trim().split('\n')) { const [name, plan, size, c1, c2, feat, diet, hab, ep] = l.split('|'); if (/Riesenadler|Harpyie|Donner|Mond/.test(name)) FLY.add(name); if (/Mantikor|Chimäre|Sphinx|Hippogreif|drache/.test(name)) FLY.add(name); if (/Feuerriese|Feuerfuchs|Chimäre|Golddrache/.test(name)) FIREP.add(name); if (/Eisriese|Eisgeist/.test(name)) ICEP.add(name); if (/Mantikor|Lindwurm|kröte|Schattendrache/.test(name)) VENOM.add(name); const o = makeSpecies({ name, plan, size: +size, c1, c2, feat, diet, hab, ep: [8] }); SPECIES.push(o); SP.set(name, o); }
 for (const l of VEHICLES.trim().split('\n')) { const [name, body, size, c1, ep, at, hp, dmg, range, speed, job] = l.split('|'); const o = makeSpecies({ name, plan: 'veh', body, size: +size, c1, c2: '#3a3440', feat: '', diet: 'x', hab: at === 'w' ? 'fo' : at === 'a' ? 'a' : 'wlndsutembvp', ep: [...ep].map(Number), hp: +hp, dmg: +dmg || .1, speed: +speed, life: 999, fly: at === 'a', flags: ['immortal', 'immune', 'sterile'] }); o.veh = 1; o.at = at; o.job = job; o.vr = +range; o.war = job === 'kampf'; if (at === 'w') o.land = false; SPECIES.push(o); SP.set(name, o); }
 // Schiffe: groß, mit Segeln, Rahen, Geschützen und Kielwasser

@@ -64,7 +64,7 @@ function genTerrain(o) {
     else if (o.shape === 'binnen') e = e * .7 + .02 + Math.min(d, 1) * .42; else if (o.shape === 'ring') e = e * .55 + .4 - Math.abs(d - .6) * .95; else if (o.shape === 'fluesse') { const r = Math.abs(N(x, y, f * .8, 9, 3) - .5); e = Math.min(e * .55 + .32, .3 + r * 4.2) - Math.max(0, d - .95) * .8; }
     H[y * w + x] = clamp(e, 0, 1);
   }
-  const grob = al.length > 12 ? .68 : 1; // mehr Biome, dafür größere Flächen
+  const grob = al.length > 12 ? .5 : 1; // mehr Biome, dafür größere Flächen
   // Meeresanteil über Quantil einstellen, dann Höhen spreizen
   const so = Float32Array.from(H).sort(), q = so[Math.min(n - 1, Math.floor(n * clamp(o.sea, .02, .95)))], top = so[n - 1];
   for (let i = 0; i < n; i++) { const e = H[i]; H[i] = e < q ? SHORE * Math.pow(Math.max(0, e / q), 1.8) * .98 + .005 : SHORE + .002 + Math.pow((e - q) / (top - q + 1e-6), 1.35) * .56; }
@@ -72,9 +72,9 @@ function genTerrain(o) {
     const i = y * w + x, lat = Math.abs(y / h - .5) * 2, hh = H[i];
     const te = clamp(1.02 - lat * .95 + (N(x, y, f * 1.3 * grob, 2, 3) - .5) * .75 - Math.max(0, hh - .6) * .7 + o.temp, 0, 1), mo = clamp((N(x, y, f * 1.5 * grob, 3, 3) - .5) * 2.4 + .5 + o.hum, 0, 1);
     let b = -1, best = 9; for (const k of (normal.length ? normal : al)) { const B = BIOMES[k], d = (te - B.t) ** 2 * 1.5 + (mo - B.m) ** 2; if (d < best) best = d, b = k; }
-    if (o.biomes[BI.p] && N(x, y, f * 1.7, 6, 3) > .69 && hh < .7) b = BI.p;
-    if (o.biomes[BI.b] && hh > .66 + (N(x, y, f * 4, 8, 2) - .5) * .12) b = BI.b;
-    if (o.biomes[BI.v] && N(x, y, f * 1.2, 7, 3) > .7 && hh > .44) { b = BI.v; }
+    if (o.biomes[BI.p] && N(x, y, f * 1.7, 6, 3) > .73 && hh < .7) b = BI.p;
+    if (o.biomes[BI.b] && hh > .7 + (N(x, y, f * 4, 8, 2) - .5) * .12) b = BI.b;
+    if (o.biomes[BI.v] && N(x, y, f * 1.2, 7, 3) > .74 && hh > .44) { b = BI.v; }
     bio[i] = Math.max(0, b);
   }
   return { H, bio };

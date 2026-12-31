@@ -73,3 +73,4 @@ body:has(#ctl:not([hidden])) #toasts{top:calc(182px + var(--st))}
 body.drin #toasts { top: auto !important; bottom: 208px; left: 8px; right: 8px; align-items: center; }
 body.drin #toasts .tst { max-width: 100%; }
 body.drin #toasts .tst:not(:last-child) { display: none; }
+.eugr{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;max-height:330px;overflow:auto;-webkit-overflow-scrolling:touch}.euk{display:grid;grid-template-rows:64px auto;gap:4px;justify-items:center;align-items:center;padding:6px 4px;background:var(--sand2);min-height:96px}.euk canvas{max-width:80px;max-height:62px;width:auto;height:auto}.euk span{font-size:13px;line-height:1.15;font-weight:600;overflow-wrap:anywhere;hyphens:auto}.euk.on{background:var(--paper);outline:3px solid #d8403a;outline-offset:-3px}
