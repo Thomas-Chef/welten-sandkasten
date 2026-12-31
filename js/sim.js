@@ -23,7 +23,7 @@ function near(x, y, r, f) { const x0 = Math.max(0, ((x - r) / GS) | 0), x1 = Mat
 function nearest(x, y, r, ok) { let b = null, bd = 1e9; near(x, y, r, (c, d) => { if (d < bd && ok(c)) b = c, bd = d; }); return b; }
 function passable(c, x, y) {
   if (!inb(x, y)) return false; const S = c.S, i = idx(x, y), h = W.H[i]; if (S.fly) return true; if (W.bAt[i] && wallBlocks(c, W.bAt[i])) return false; if (W.over[i] === OV.lava) return S.f.has('fireproof');
-  if (h < SHORE) { if (W.over[i] === OV.ice || W.ext[i] === 6) return S.land || S.swim; return S.swim || c.boat || h > SEA + .012; } if (h > PEAK) return S.sp.hab.includes('b') && S.sp.size < 6; return S.land;
+  if (h < SHORE) { if (W.over[i] === OV.ice || W.ext[i] === 6) return S.land || S.swim; return S.swim || aufWeg(i) || ufer(i); } if (h > PEAK) return S.sp.hab.includes('b') && S.sp.size < 6; return S.land;
 }
 function hurt(c, d, by, why) {
   if (c.dead || c.in || c.unter || c.shield > 0) return; if (by || why === 'Kampf') d = Math.max(.6, d - c.S.arm); c.hp -= d; c.hitT = .25;
@@ -50,7 +50,7 @@ function attack(c, o) {
 function goTo(c, x, y) { c.tx = x; c.ty = y; }
 function step1(c, dt) { // Bewegung zum Ziel mit einfachem Ausweichen
   if (c.tx === undefined) return true; const dx = c.tx - c.x, dy = c.ty - c.y, d = Math.hypot(dx, dy); if (d < .25) { c.tx = undefined; return true; }
-  let v = c.S.spd * dt * (c.run ? 1.55 : .9) * (c.S.sp.civ && !c.S.fly ? (W.over[idx(c.x, c.y)] === OV.road ? 1.5 : W.over[idx(c.x, c.y)] === OV.path ? 1.25 : 1) : 1); if (W.H[idx(c.x, c.y)] < SHORE && !c.S.swim && !c.S.fly) v *= c.boat ? .75 : .5; if (c.slow > 0) v *= .5; if (c.reit) v *= 1.7; if (W.ext[idx(c.x, c.y)] === 3 && !c.S.fly && !c.S.sp.veh) v *= .35; v = Math.min(v, d);
+  let v = c.S.spd * dt * (c.run ? 1.55 : .9) * (c.S.sp.civ && !c.S.fly ? (W.over[idx(c.x, c.y)] === OV.road ? 1.5 : W.over[idx(c.x, c.y)] === OV.path ? 1.25 : 1) : 1); if (W.H[idx(c.x, c.y)] < SHORE && !c.S.swim && !c.S.fly && !aufWeg(idx(c.x, c.y))) v *= .5; if (c.slow > 0) v *= .5; if (c.reit) v *= 1.7; if (W.ext[idx(c.x, c.y)] === 3 && !c.S.fly && !c.S.sp.veh) v *= .35; v = Math.min(v, d);
   const a = Math.atan2(dy, dx), stuck = !passable(c, c.x, c.y);
   for (const o of c.side ? [0, .7, 1.4, 2.1] : [0, -.7, -1.4, -2.1]) { const nx = c.x + Math.cos(a + o) * v, ny = c.y + Math.sin(a + o) * v, lx = c.x + Math.cos(a + o) * Math.max(v, .3), ly = c.y + Math.sin(a + o) * Math.max(v, .3); if (inb(nx, ny) && (stuck || (passable(c, lx, ly) && passable(c, nx, ny)))) { c.x = nx; c.y = ny; if (Math.abs(dx) > .1) c.dir = dx > 0 ? 1 : -1; c.mv = .2; if (Math.abs(o) > 1) { c.stk = (c.stk || 0) + dt; if (c.stk > 2.5) { c.stk = 0; c.side = !c.side; c.tx = undefined; c.ph = null; c.jt = null; return true; } } return false; } }
   c.tx = undefined; c.ph = null; c.jt = null; c.tgt = 0; c.side = !c.side; return true;
@@ -62,10 +62,10 @@ const spCap = s => clamp(Math.round(W.cap * .026 * (s.size < 3 ? 1.1 : s.size < 
 
 function updCreature(c, dt) {
   if (c.unter) { if (W.t < c.unter) return; auftauchen(c); }
-  if (c.in) { const v = W.byId.get(c.in); if (v && !v.dead) { c.x = v.x; c.y = v.y; c.hun = Math.min(c.hun, 50); return; } c.in = 0; if (c.capt) c.boat = 1; else if (!W.ctl && v === undefined) W.ctl = c.id; }
+  if (c.in) { const v = W.byId.get(c.in); if (v && !v.dead) { c.x = v.x; c.y = v.y; c.hun = Math.min(c.hun, 50); return; } c.in = 0; if (c.capt) c.boat = 1; else if (!W.ctl && v === undefined && !c.fmw) W.ctl = c.id; c.fmw = 0; }
   const S = c.S, s = S.sp, ctl = c.id === W.ctl; c.atk = (c.atk || 0) - dt; if (c.hitT > 0) c.hitT -= dt; if (c.mv > 0) c.mv -= dt; if (c.lunge > 0) c.lunge -= dt; if (c.shield > 0) c.shield -= dt; if (c.slow > 0) c.slow -= dt;
   if (W.rules.age && !S.f.has('immortal')) { c.age += dt / YEAR; if (c.age > S.life && !ctl) return kill(c, 'Altersschwäche'); } else if (c.age < s.life * .3) c.age += dt / YEAR;
-  const i = idx(c.x, c.y), wa = isWater(i); if (wa && !S.fly && !S.swim && !c.boat && W.H[i] < SEA && W.ext[i] !== 6) { c.hp -= 3.5 * dt; if (c.hp <= 0) return kill(c, 'ertrunken'); } if (!wa && !S.land && W.over[i] !== OV.ice) { c.hp -= 5 * dt; if (c.hp <= 0) return kill(c, 'auf dem Trockenen'); }
+  const i = idx(c.x, c.y), wa = isWater(i); if (wa && !S.fly && !S.swim && W.H[i] < SEA && !aufWeg(i)) { c.hp -= 3.5 * dt; if (c.hp <= 0) return kill(c, 'ertrunken'); } if (!wa && !S.land && W.over[i] !== OV.ice) { c.hp -= 5 * dt; if (c.hp <= 0) return kill(c, 'auf dem Trockenen'); }
   if (W.fire[i] && !S.fly && !S.f.has('fireproof')) c.burn = Math.max(c.burn || 0, 1.5); if (W.over[i] === OV.lava && !S.fly && !S.f.has('fireproof')) { c.hp -= 25 * dt; c.burn = 2; }
   if (c.burn > 0) { c.burn -= dt; c.hp -= 5 * dt; if (wa) c.burn = 0; if (c.hp <= 0) return kill(c, 'verbrannt'); } if (c.poi > 0) { c.poi -= dt; c.hp -= 3 * dt; if (c.hp <= 0) return kill(c, 'vergiftet'); }
   if (S.f.has('sick')) { c.hp -= .5 * dt; if (c.hp <= 0) return kill(c, 'Krankheit'); if (Math.random() < .12 * dt) { const o = nearest(c.x, c.y, 1.6, o => o !== c && !o.S.f.has('sick') && !o.S.f.has('immune')); if (o) giveTrait(o, 'Pest'); } if (Math.random() < .018 * dt) { c.tr = c.tr.filter(t => t !== 'Pest'); restat(c); } }

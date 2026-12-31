@@ -34,7 +34,7 @@ function kindAt(i) {
   if (h < BEACH && W.bio[i] !== BI.e && W.bio[i] !== BI.m && W.bio[i] !== BI.v) return K.beach;
   return W.bio[i] < 12 ? W.bio[i] : W.bio[i] + 20; // neue Biome liegen hinter den Sonderflächen
 }
-function dirty(i) { if (typeof markChunk === 'function') markChunk(i % W.w, (i / W.w) | 0); }
+function dirty(i) { if (typeof markChunk !== 'function') return; const x = i % W.w, y = (i / W.w) | 0; markChunk(x, y); const b = W.bAt[i] && W.blds.get(W.bAt[i]); if (b && STADT[b.kind]) for (const [a, c] of [[-5, 0], [5, 0], [-5, -7], [0, -7], [5, -7]]) if (inb(x + a, y + c)) markChunk(x + a, y + c); }
 function disc(cx, cy, r, f) {
   const x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(W.w - 1, Math.ceil(cx + r)), y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(W.h - 1, Math.ceil(cy + r));
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const d = Math.hypot(x + .5 - cx, y + .5 - cy); if (d <= r) f(y * W.w + x, x, y, d / (r || 1)); }
@@ -125,7 +125,7 @@ const unb64 = (s, T, n) => { const b = atob(s.slice(1)), u = new Uint8Array(n * 
 function saveWorld() {
   const h8 = new Uint8Array(W.n); for (let i = 0; i < W.n; i++) h8[i] = Math.round(W.H[i] * 255);
   return { v: 1, w: W.w, h: W.h, name: W.name, seed: W.seed, ep: W.ep, t: W.t, nid: W.nid, rules: W.rules, cap: W.cap, stats: W.stats, hist: W.hist.slice(-120), log: W.log.slice(0, 80), cfg: W.cfg, A: { H: b64(h8), bio: b64(W.bio), pl: b64(W.pl), over: b64(W.over), veg: b64(W.veg), snow: b64(W.snow), own: b64(W.own), ext: b64(W.ext) }, areas: W.areas, lines: W.lines, trains: W.trains, fronts: W.fronts, ww: W.ww, wk: W.wk, mode: W.mode, mana: W.mana, qi: W.qi, qz: W.qz, kamp: W.kamp, firms: W.firms, fund: W.fund, kk: W.kk, strahl: W.strahl, seaT: W.seaT, dayO: W.dayO,
-    cr: W.cr.filter(c => !c.dead).map(c => { const o = { ...c, x: +c.x.toFixed(2), y: +c.y.toFixed(2), hp: Math.round(c.hp), hun: Math.round(c.hun), age: +c.age.toFixed(1) }; for (const k of ['S', 'tx', 'ty', 'tgt', 'job', 'ph', 'dead', 'carry', 'jt', 'atk']) delete o[k]; return o; }),
+    cr: W.cr.filter(c => !c.dead).map(c => { const o = { ...c, x: +c.x.toFixed(2), y: +c.y.toFixed(2), hp: Math.round(c.hp), hun: Math.round(c.hun), age: +c.age.toFixed(1) }; for (const k of ['S', 'tx', 'ty', 'tgt', 'job', 'ph', 'dead', 'carry', 'jt', 'atk', 'sy', 'wgg', 'leer']) delete o[k]; return o; }),
     blds: [...W.blds.values()], towns: W.towns.map(({ mem, veh, ...t }) => t), realms: W.realms, faiths: W.faiths, items: W.items, cells: W.cells, custom: CUSTOM };
 }
 function loadWorld(s) {

@@ -54,7 +54,7 @@ function entzerre() {
   for (const b of L) { const N = da(b.x, b.y); if (stoert(b, b.x, b.y, N).length) { while (b.lvl > 1 && stoert(b, b.x, b.y, N).length) b.lvl--; if (stoert(b, b.x, b.y, N).length) { const s = naechster(b, b.x, b.y, 14, N); if (s) { umsetzen(b, s[0], s[1]); n++; } else { weg(b); weit++; continue; } } } const k = key(b.x, b.y); (G.get(k) || G.set(k, []).get(k)).push(b); } return [n, weit];
 }
 { const se0 = setEpoch; setEpoch = function (ep, soft, ww) { se0(ep, soft, ww); if (!soft && W.blds.size) entzerre(); }; }
-{ const lw0 = loadWorld; loadWorld = function (s) { const r = lw0(s); if (!(s.rules?.platz >= 1)) { entzerre(); W.rules.platz = 1; } return r; }; const nw0 = newWorld; newWorld = function (...a) { const r = nw0(...a); W.rules.platz = 1; return r; }; }
+{ const lw0 = loadWorld; loadWorld = function (s) { const r = lw0(s); if (!(s.rules?.platz >= 2)) { entzerre(); W.rules.platz = 2; } return r; }; const nw0 = newWorld; newWorld = function (...a) { const r = nw0(...a); W.rules.platz = 2; return r; }; }
 
 /* ---------- Umrisse: kein Ort ist mehr kreisrund ---------- */
 const beule = (t, a) => 1 + .24 * Math.cos(2 * (a - (t.fw || 0))) + .13 * Math.sin(3 * a + t.id) + .07 * Math.sin(5 * a + t.id * 2);

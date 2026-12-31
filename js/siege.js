@@ -35,7 +35,7 @@ const siegeFor = ep => SPECIES.filter(s => s.veh && s.ep.includes(ep) && ['ramme
 const besieger = t => t?.siege ? realm(t.siege.by) : null;
 function startSiege(r, t) { const A = r.army; A.ph = 'belagerung'; A.t0 = W.t; A.n0 = Math.max(1, soldiersOf(r).length); A.eT = 3; A.gap = null; A.st = 'ring'; t.siege = { by: r.id, at: W.t, t0: W.t }; note(r, `${r.name} belagert ${t.name}. ${t.wd ? 'Die Tore sind geschlossen.' : 'Die Bewohner verschanzen sich.'}`, t.x, t.y, 1); }
 function endSiege(t, txt) { if (!t.siege) return; const r = besieger(t); t.siege = null; if (txt) { t.happy = Math.min(100, t.happy + 15); if (r) note(r, txt, t.x, t.y, 1); else logEv(txt, t.x, t.y, 1); } }
-function engine(r, c, s) { const A = r.army, b = A && W.blds.get(A.camp), x = b ? b.x + rnd(-2, 3) : A.x, y = b ? b.y + rnd(1, 3) : A.y, v = spawn(s.name, clampX(x), clampY(y), { sid: c.id, tr: [], age: 1, boat: 1 }); if (v) { (c.veh ||= []).push(v); addFx({ v: 'puff', x: v.x, y: v.y, r: 1, c: '#c9b08a' }); } return v; }
+function engine(r, c, s) { const A = r.army, b = A && W.blds.get(A.camp), x = b ? b.x + rnd(-2, 3) : A.x, y = b ? b.y + rnd(1, 3) : A.y, v = spawn(s.name, clampX(x), clampY(y), { sid: c.id, tr: [], age: 1, boat: 1, pu: 1 }); if (v) { (c.veh ||= []).push(v); addFx({ v: 'puff', x: v.x, y: v.y, r: 1, c: '#c9b08a' }); } return v; }
 function updSiege(r, A, S, t, c) {
   t.siege = { ...(t.siege || { t0: W.t }), by: r.id, at: W.t }; const T0 = W.t - A.t0, near1 = S.filter(s => Math.hypot(s.x - t.x, s.y - t.y) < (t.wr || 7) + 11), bl = townBlds(t), walls = bl.filter(b => isWall(b) && b.prog >= 1);
   for (const s of near1) { s.hun = Math.min(s.hun, 40); if (s.cmd) s.cmd = null; }
