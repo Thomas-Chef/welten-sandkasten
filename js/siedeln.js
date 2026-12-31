@@ -98,3 +98,13 @@ let gleisNote = -99; function gleisWeg(i, still) { if (W.ext[i] !== 1) return 0;
 { const u0 = updBahn; updBahn = function () { for (const l of W.lines.slice()) { if (!l.bad) { l.kap = 0; continue; } const fehlt = l.path.reduce((a, i) => a + (W.ext[i] !== 1), 0); if (l.done >= l.path.length && fehlt > Math.max(9, l.path.length * .35)) { const a = town(l.a), b = town(l.b); if (a && b) logEv(`Die Bahnstrecke zwischen ${a.name} und ${b.name} wird aufgegeben.`, a.x, a.y, 1); dropLine(l); continue; } } const Z = W.lines.filter(l => l.bad && l.zu > W.t); for (const l of Z) l.bad = 0; u0(); for (const l of Z) if (W.lines.includes(l)) l.bad = 1; }; }
 { const h0 = hitBld; hitBld = function (b, d, by) { h0(b, d, by); if (d > 25 && by && Math.random() < .2) disc(b.x + .5, b.y + .5, 2, i => { if (W.ext[i] === 1 && Math.random() < .3) gleisWeg(i); }); }; }
 { const u0 = updSiegeWorld; updSiegeWorld = function () { u0(); updBanden(); updVerfall(); if (Math.random() < .2) schiffeAnpassen(0); }; }
+
+/* ---------- Bewohner verteilen sich auf die ganze Stadt ---------- */
+// Jeder hat einen Stammplatz an einem Gebäude. Gebiete und Viertel werden reihum gefüllt, nach einer Weile zieht man weiter.
+const ORTC = new WeakMap(), PLATZC = new WeakMap();
+function stadtOrte(t) { // P: Plätze [x, y, Gruppe], G: Gruppe -> Zahl der Plätze, Z: Gruppe -> wie viele gerade dort sind
+  let o = ORTC.get(t); if (o && o.t > W.t && o.W === W) return o; const P = [], G = {}, Z = {}, da = new Set(); for (const b of W.blds.values()) { if (b.sid !== t.id || b.prog < 1 || isWall(b) || BUNK[b.kind] || b.kind === 'feldlager') continue; const k = b.gid ? 'g' + b.gid : `${b.x >> 3},${b.y >> 3}`, x = b.x + .5, y = b.y + 1.5; if (!inb(x, y) || W.H[idx(x, y)] < SHORE || W.H[idx(x, y)] > ROCK) continue; P.push([x, y, k]); G[k] = (G[k] || 0) + 1; }
+  for (const c of t.mem || []) { const p = PLATZC.get(c); if (p && p.t === t.id) Z[p.p[2]] = (Z[p.p[2]] || 0) + 1; } o = { P, G, Z, W, t: W.t + 9 + Math.random() * 4 }; ORTC.set(t, o); return o; }
+function stammplatz(c, t) {
+  const alt = PLATZC.get(c); if (alt && alt.t === t.id && alt.bis > W.t) return alt.p; const o = stadtOrte(t); let p = [t.x + .5, t.y + 1.5, 'm']; if (o.P.length > 2) { let bs = 1e9; for (let k = 0; k < 9; k++) { const q = pick(o.P), s = (o.Z[q[2]] || 0) / Math.min(8, o.G[q[2]] + 1.5) + Math.hypot(q[0] - c.x, q[1] - c.y) * .004 + Math.random() * .08; if (s < bs) bs = s, p = q; } }
+  if (alt && o.Z[alt.p[2]]) o.Z[alt.p[2]]--; o.Z[p[2]] = (o.Z[p[2]] || 0) + 1; PLATZC.set(c, { p, t: t.id, bis: W.t + 24 + Math.random() * 40 }); return p; }

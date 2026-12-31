@@ -365,7 +365,7 @@ function drawPerson(sp, epoch, color, role, variant, fr, bk = 'w') {
   if (role === 'chief') P.rect(x, hy - 2, w, 1, color), P.rect(x + w - 1, hy - 4, 1, 2, '#f6eeda');
   if (role === 'king' && KU?.kh) P.rect(x - 2, by, 2, bh + 2, color), P.rect(x - 1, by, w + 1, 1, '#ffd24a'); else if (role === 'king') P.rect(x - 2, by, 2, bh + 2, '#b8242f'), P.rect(x - 1, by, w + 1, 1, '#fff6e8'), P.rect(x, hy - 2, w, 1, epoch < 2 ? '#e2362f' : '#ffd24a'), P.set(x, hy - 3, epoch < 2 ? '#fff' : '#ffd24a'), P.set(x + 2, hy - 3, epoch < 2 ? '#e2362f' : '#ffd24a'), P.set(x + 4, hy - 3, epoch < 2 ? '#fff' : '#ffd24a');
   if (KU) kultTracht(P, KU, { x, hy, by, w, bh, gy, role, color, sk });
-  if (role === 'soldier' && epoch === 5 && typeof W !== 'undefined' && W?.ww) wwUniform(P, { x, hy, by, w, bh, color }, bk.endsWith('#2') ? 2 : 1);
+  if (role === 'soldier' && epoch === 5 && typeof W !== 'undefined' && W?.ww) wwUniform(P, { x, hy, by, w, bh, color }, bk.endsWith('#2') ? 2 : 1); if (role === 'soldier' && typeof SPEZ !== 'undefined' && SPEZ) truppUniform(P, { x, hy, by, w, bh, gy, epoch, color, bk }, SPEZ);
   return P.shade(.1, .12).outline('#2a1a22').trim().canvas();
 }
 

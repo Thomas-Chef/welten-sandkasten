@@ -90,7 +90,7 @@ const DING = {
 };
 DING.truhe = DING.truhe2; const dingC = new Map(), dingBild = k => { let c = dingC.get(k); if (!c) { const [, w, hh, f] = DING[k], P = new Pix(w + 2, hh + 2), Q = {}; for (const m of ['rect', 'ell', 'tri']) Q[m] = (x, y, ...a) => (P[m](x + 1, y + 1, ...a), Q); Q.line = (a, b, c2, d, ...r) => (P.line(a + 1, b + 1, c2 + 1, d + 1, ...r), Q); f(Q); P.shade(.14, .16).outline('#2a1a22'); dingC.set(k, c = P.canvas()); } return c; };
 const geruecht = t => { const f = (W.firms || []).find(f => f.tid === t?.id), r = t && realm(t.rid); return pick([`Unter ${t?.name || 'der Stadt'} haust ein Rattenkönig.`, f ? `${f.name} zahlt jetzt besser.` : 'Bald macht hier eine Firma auf.', r?.plot ? 'Am Hof stimmt etwas nicht. Sei vorsichtig.' : 'Am Hof ist es zurzeit langweilig.', t?.happy < 45 ? 'Die Leute sind unzufrieden.' : 'Den Leuten geht es gut.', 'Im Bergwerk hat jemand etwas Großes graben hören.']); };
-const redet = (m, t) => pick([`Hallo! Ich heiße ${m.name || 'Namenlos'}.`, `${m.name || 'Jemand'} sagt: „${geruecht(t)}“`, `${m.name || 'Jemand'} sagt: „${season() === 3 ? 'Ist das kalt draußen!' : season() === 2 ? 'Die Blätter fallen schon.' : 'Schönes Wetter, oder?'}“`, m.hun > 60 ? `${m.name} hat Hunger.` : `${m.name || 'Jemand'} winkt dir zu.`]);
+let redet = (m, t) => pick([`Hallo! Ich heiße ${m.name || 'Namenlos'}.`, `${m.name || 'Jemand'} sagt: „${geruecht(t)}“`, `${m.name || 'Jemand'} sagt: „${season() === 3 ? 'Ist das kalt draußen!' : season() === 2 ? 'Die Blätter fallen schon.' : 'Schönes Wetter, oder?'}“`, m.hun > 60 ? `${m.name} hat Hunger.` : `${m.name || 'Jemand'} winkt dir zu.`]);
 
 /* ---------- Betreten ---------- */
 const HAUSSTAND = new Map(); // geöffnete Truhen und Regale bleiben für eine Weile leer
