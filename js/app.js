@@ -1,6 +1,6 @@
 // Nur in der Fassung mit eigener Internetadresse: Home-Bildschirm, Updates und Dateien.
 // Wird von bauen.js direkt vor main.js eingebunden und nutzt die Funktionen des Spiels.
-const APP = { fassung: 'b3c8e52b22c2210c', stand: '31.12.2026, 11:48', reg: null, laedt: false, frisch: performance.now(), frage: null };
+const APP = { fassung: '24824f30a50e255e', stand: '31.12.2026, 16:33', reg: null, laedt: false, frisch: performance.now(), frage: null };
 const alsApp = () => navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some(m => matchMedia(`(display-mode: ${m})`).matches);
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1;
 const merk = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) { /* gesperrt */ } } };
