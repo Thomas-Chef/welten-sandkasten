@@ -1,6 +1,6 @@
 // Von bauen.js erzeugt. Hält das ganze Spiel offline bereit. Eine neue Fassung wird erst
 // vollständig geladen und geprüft, dann übernimmt sie, sobald app.js es erlaubt.
-const FASSUNG = '9a0830245fff44d2', DATEIEN = {
+const FASSUNG = 'd2345bcfb0da72f0', DATEIEN = {
  "js/anlagen.js": "fd61799db5e4bd7f",
  "js/auftraege.js": "24d8626b7f02d97c",
  "js/bahn.js": "42f76774183e0883",
@@ -21,7 +21,7 @@ const FASSUNG = '9a0830245fff44d2', DATEIEN = {
  "js/europa.js": "d2fa1eb85624bc6e",
  "js/extras.js": "d2fbb5e040cc0d79",
  "js/fahrzeuge.js": "06151458c80ced6d",
- "js/fluss.js": "358517e2c23a1acf",
+ "js/fluss.js": "4648bda016103c9b",
  "js/forschung.js": "5b37c635807c9711",
  "js/freizeit.js": "6ef78a7c35075662",
  "js/gebiete.js": "6fe55ef789b1747f",
@@ -59,7 +59,7 @@ const FASSUNG = '9a0830245fff44d2', DATEIEN = {
  "js/truppen.js": "826d335417050efa",
  "js/tutorial.js": "e2e1932e92a21b0f",
  "js/ui.js": "9045b835b9d3ae8f",
- "js/verkehr.js": "a1925a1e8dd54b35",
+ "js/verkehr.js": "711ee0a6b49ec470",
  "js/verliese.js": "18a95245bc9f4b6c",
  "js/vielfalt.js": "0ad46c6c3f4ea516",
  "js/viertel.js": "7d1c7c328a83da67",
@@ -80,8 +80,8 @@ const FASSUNG = '9a0830245fff44d2', DATEIEN = {
  "schrift/pixelify.woff2": "4a5633a0c9c1b73a",
  "manifest.webmanifest": "88b7816f80e12b03",
  "css/schrift.css": "24d3d1fcc31cb1e0",
- "js/app.js": "99e1a08d33da7f48",
- "index.html": "dddc1547b1bb8aaf"
+ "js/app.js": "805fcac203a54d88",
+ "index.html": "edcbd460131180cb"
 };
 const VOR = 'welten-', LAGER = VOR + FASSUNG, WURZEL = new URL('./', self.location).pathname;
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
