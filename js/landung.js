@@ -21,7 +21,7 @@ const lbC = new Map(); function landerBild(b) {
 { const b0 = bootBild; bootBild = function (b) { return b.lb ? landerBild(b) : b0(b); }; }
 
 /* ---------- Landung ---------- */
-const seeFeld = (x, y) => inb(x, y) && W.H[idx(x, y)] < SHORE && W.over[idx(x, y)] !== OV.ice && !aufWeg(idx(x, y));
+const seeFeld = (x, y) => inb(x, y) && W.H[idx(x, y)] < SHORE && W.over[idx(x, y)] !== OV.ice && !aufWeg(idx(x, y)) && !istFluss(idx(x, y));
 function landPlan(P, Q) { // von der See (P) an den Strand (Q); liefert Strandpunkt und Startpunkt
   const z = { a: P, b: Q }, d = Math.hypot(Q[0] - P[0], Q[1] - P[1]); if (d < 3) return { ...z, nein: 'Zieh vom Meer zum Strand' }; if (!seeFeld(P[0], P[1])) return { ...z, nein: 'Fang auf dem Meer an' }; const ux = (Q[0] - P[0]) / d, uy = (Q[1] - P[1]) / d; let k = 0; while (k < 60 && !(inb(P[0] + ux * k, P[1] + uy * k) && isLand(idx(P[0] + ux * k, P[1] + uy * k)))) { if (!inb(P[0] + ux * k, P[1] + uy * k)) return { ...z, nein: 'Zieh bis an den Strand' }; k += .5; }
   if (k > d + 4) return { ...z, nein: 'Zieh bis an den Strand' }; const Z = [P[0] + ux * (k + .8), P[1] + uy * (k + .8)]; if (!inb(Z[0], Z[1]) || W.H[idx(Z[0], Z[1])] > ROCK) return { ...z, nein: 'Hier sind Klippen' }; if (k < 5) return { ...z, nein: 'Fang weiter draußen auf dem Meer an' }; const A = k > 22 ? [Z[0] - ux * 21, Z[1] - uy * 21] : P;
