@@ -1,6 +1,6 @@
 // Von bauen.js erzeugt. Hält das ganze Spiel offline bereit. Eine neue Fassung wird erst
 // vollständig geladen und geprüft, dann übernimmt sie, sobald app.js es erlaubt.
-const FASSUNG = '0038074bd78297d3', DATEIEN = {
+const FASSUNG = 'fbe23925e38d64f7', DATEIEN = {
  "js/anlagen.js": "fd61799db5e4bd7f",
  "js/auftraege.js": "24d8626b7f02d97c",
  "js/bahn.js": "42f76774183e0883",
@@ -10,7 +10,7 @@ const FASSUNG = '0038074bd78297d3', DATEIEN = {
  "js/bosse.js": "ce13806120fe43e0",
  "js/bosse2.js": "5b4ecdd16701eb63",
  "js/brueckenkopf.js": "d774afe55cea711e",
- "js/bunker.js": "e8b10e5a879534b3",
+ "js/bunker.js": "22f700166fc67749",
  "js/burgen.js": "2b3301a0eb1dfd47",
  "js/culture.js": "b6d38d5e955952ca",
  "js/data.js": "4ee8dd312a31571c",
@@ -23,6 +23,7 @@ const FASSUNG = '0038074bd78297d3', DATEIEN = {
  "js/fahrzeuge.js": "06151458c80ced6d",
  "js/fluss.js": "4648bda016103c9b",
  "js/forschung.js": "5b37c635807c9711",
+ "js/freikampf.js": "2b10fd0ad93052cb",
  "js/freizeit.js": "6ef78a7c35075662",
  "js/gebiete.js": "6fe55ef789b1747f",
  "js/gegenstaende.js": "262309d414d2e441",
@@ -45,13 +46,13 @@ const FASSUNG = '0038074bd78297d3', DATEIEN = {
  "js/pixel.js": "23ca4f1ca589808c",
  "js/platz.js": "0f9c66cbb212bb83",
  "js/politics.js": "f638452f85e35364",
- "js/render.js": "fcd6679ecce3f8c0",
+ "js/render.js": "a09537e01cd3dfe7",
  "js/richtung.js": "58cc49995d84949e",
  "js/settings.js": "d8d112450836af9a",
  "js/sichern.js": "440fde0cec7d2624",
  "js/siedeln.js": "b14e6587e3d4b504",
  "js/siege.js": "ecb81989fd28dcb2",
- "js/sim.js": "7a4c75889e68bc32",
+ "js/sim.js": "0991d2eddb09f477",
  "js/society.js": "d896a71bc71eaa44",
  "js/stadtplan.js": "c35fb078765cace8",
  "js/texturen.js": "408265805827732f",
@@ -59,18 +60,18 @@ const FASSUNG = '0038074bd78297d3', DATEIEN = {
  "js/tools.js": "3064e65a307fc061",
  "js/truppen.js": "826d335417050efa",
  "js/tutorial.js": "e2e1932e92a21b0f",
- "js/ui.js": "578d8008d2e0c23f",
+ "js/ui.js": "bcd322cbceb6adeb",
  "js/verkehr.js": "711ee0a6b49ec470",
  "js/verliese.js": "18a95245bc9f4b6c",
  "js/vielfalt.js": "0ad46c6c3f4ea516",
  "js/viertel.js": "7d1c7c328a83da67",
- "js/waffen.js": "a634aba1a735f48d",
+ "js/waffen.js": "001f793b06aa972c",
  "js/wesen.js": "6afc00e6c74d49ad",
  "js/wirtschaft.js": "54487fafc05825dd",
  "js/world.js": "f820625948568aaa",
  "js/zeitraum.js": "bd8876def8c00faa",
  "js/ziehen.js": "9d84683ab9de50ad",
- "js/zielen.js": "6e8a053c7f1a3b45",
+ "js/zielen.js": "c5c6f7004ef4b2e1",
  "css/style.css": "8330940a51bc3b39",
  "symbole/symbol-180.png": "66adb036f27197ef",
  "symbole/symbol-192.png": "2b8db2f1a5d1dfcc",
@@ -81,8 +82,8 @@ const FASSUNG = '0038074bd78297d3', DATEIEN = {
  "schrift/pixelify.woff2": "4a5633a0c9c1b73a",
  "manifest.webmanifest": "88b7816f80e12b03",
  "css/schrift.css": "24d3d1fcc31cb1e0",
- "js/app.js": "9f008ab60e447fbe",
- "index.html": "296d7f588f80a2df"
+ "js/app.js": "596d5fb0bea4c981",
+ "index.html": "b72c8814555a8d3e"
 };
 const VOR = 'welten-', LAGER = VOR + FASSUNG, WURZEL = new URL('./', self.location).pathname;
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
