@@ -43,6 +43,6 @@ const TS_R = [['Automatisch', null], ['nach Norden', -90], ['nach Nordosten', -4
   wellen.push({ x: sx, y: sy, dx, dy, w: R * 1.25, s: 0, len: d + R * 2, v: 6.5, st, zu: new Set(), da: new Set() }); shake(5); addFx({ v: 'ring', x: sx, y: sy, r: R, c: '#cfeffc', life: 1.2 }); logEv(`Eine riesige Welle rollt ${(TS_R.slice(1).find(t => Math.abs(Math.atan2(Math.sin(t[1] / 57.296 - ri), Math.cos(t[1] / 57.296 - ri))) < .4) || [, ''])[0]}!`, x, y, 1); }; }
 WUCHT.Tsunami = (p, x, y) => tsunami(x, y, p.r, 1, tsZug ?? tsRi);
 { const u0 = updWellen; updWellen = function (dt) { u0(dt); if (W.quer?.length) for (const w of wellen) { if (w.qz && w.qz > w.s) continue; w.qz = w.s + 3; querSchaden(w.x + w.dx * w.s, w.y + w.dy * w.s, w.w * .7, 150 * w.st); } }; }
-const istTs = () => UI.tool?.id === 'k:Tsunami';
+const istTs = () => UI.tool?.id === 'k:Tsunami' || !!UI.tool?.richt;
 function pfeil(x, y, a, l, c) { const X = x + Math.cos(a) * l, Y = y + Math.sin(a) * l, s = Math.min(26, l * .45); for (const [w, f] of [[13, '#2a1a22'], [7, c]]) { g.strokeStyle = f; g.lineWidth = w; g.lineCap = 'square'; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.moveTo(X + Math.cos(a + 2.5) * s, Y + Math.sin(a + 2.5) * s); g.lineTo(X, Y); g.lineTo(X + Math.cos(a - 2.5) * s, Y + Math.sin(a - 2.5) * s); g.stroke(); } g.lineCap = 'butt'; }
 { const p0 = powDesc; powDesc = function (p) { return p.n === 'Tsunami' ? 'Finger aufsetzen und ziehen: Dorthin rollt die Welle' : p0(p); }; }

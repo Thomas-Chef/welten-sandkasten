@@ -1,12 +1,12 @@
 // Von bauen.js erzeugt. Hält das ganze Spiel offline bereit. Eine neue Fassung wird erst
 // vollständig geladen und geprüft, dann übernimmt sie, sobald app.js es erlaubt.
-const FASSUNG = 'd2345bcfb0da72f0', DATEIEN = {
+const FASSUNG = '0038074bd78297d3', DATEIEN = {
  "js/anlagen.js": "fd61799db5e4bd7f",
  "js/auftraege.js": "24d8626b7f02d97c",
  "js/bahn.js": "42f76774183e0883",
  "js/bauplan.js": "e5e1a015ef05d603",
  "js/bauten3.js": "190dfc7a883b4e6c",
- "js/berge.js": "c3e7557a97e3194a",
+ "js/berge.js": "1a0120cfe559171c",
  "js/bosse.js": "ce13806120fe43e0",
  "js/bosse2.js": "5b4ecdd16701eb63",
  "js/brueckenkopf.js": "d774afe55cea711e",
@@ -30,8 +30,8 @@ const FASSUNG = 'd2345bcfb0da72f0', DATEIEN = {
  "js/innen.js": "805bca02a5c7e73d",
  "js/kalterkrieg.js": "8792517d708b5d44",
  "js/kampagne.js": "b159b71f96392d98",
- "js/kraefte.js": "dfe105d79b7fc311",
- "js/krieg.js": "0f25e1b559b71630",
+ "js/kraefte.js": "82b11a6dd6969839",
+ "js/krieg.js": "b7d368b7f1682476",
  "js/laender-daten.js": "04280c4db50bc64a",
  "js/laender.js": "1913b0850417dbe4",
  "js/landung.js": "4426c086c69708e8",
@@ -45,20 +45,21 @@ const FASSUNG = 'd2345bcfb0da72f0', DATEIEN = {
  "js/pixel.js": "23ca4f1ca589808c",
  "js/platz.js": "0f9c66cbb212bb83",
  "js/politics.js": "f638452f85e35364",
- "js/render.js": "c4873e96ce39b37d",
+ "js/render.js": "fcd6679ecce3f8c0",
+ "js/richtung.js": "58cc49995d84949e",
  "js/settings.js": "d8d112450836af9a",
  "js/sichern.js": "440fde0cec7d2624",
  "js/siedeln.js": "b14e6587e3d4b504",
  "js/siege.js": "ecb81989fd28dcb2",
- "js/sim.js": "fbf2d9533a84b61c",
+ "js/sim.js": "7a4c75889e68bc32",
  "js/society.js": "d896a71bc71eaa44",
  "js/stadtplan.js": "c35fb078765cace8",
  "js/texturen.js": "408265805827732f",
  "js/tiere.js": "ca8f4481ef92f1b5",
- "js/tools.js": "04ae0318de2f8013",
+ "js/tools.js": "3064e65a307fc061",
  "js/truppen.js": "826d335417050efa",
  "js/tutorial.js": "e2e1932e92a21b0f",
- "js/ui.js": "9045b835b9d3ae8f",
+ "js/ui.js": "578d8008d2e0c23f",
  "js/verkehr.js": "711ee0a6b49ec470",
  "js/verliese.js": "18a95245bc9f4b6c",
  "js/vielfalt.js": "0ad46c6c3f4ea516",
@@ -80,8 +81,8 @@ const FASSUNG = 'd2345bcfb0da72f0', DATEIEN = {
  "schrift/pixelify.woff2": "4a5633a0c9c1b73a",
  "manifest.webmanifest": "88b7816f80e12b03",
  "css/schrift.css": "24d3d1fcc31cb1e0",
- "js/app.js": "805fcac203a54d88",
- "index.html": "edcbd460131180cb"
+ "js/app.js": "9f008ab60e447fbe",
+ "index.html": "296d7f588f80a2df"
 };
 const VOR = 'welten-', LAGER = VOR + FASSUNG, WURZEL = new URL('./', self.location).pathname;
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
