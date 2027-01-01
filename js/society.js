@@ -103,7 +103,7 @@ function updCivil(r) { if (r.civil) { const o = realm(r.civil); if (!o) { note(r
 
 /* ---------- Sekundentakt ---------- */
 function updSociety() {
-  updPirates(); for (const t of W.towns) { updMines(t); updHomes(t); if (t.cnt?.hafen && !t.siege) { const S = (t.veh || []).filter(v => v.S.sp.at === 'w'); if (S.length < 1 + (t.pop > 30) + (t.pop > 60) && t.wood > 24 && Math.random() < .03) { const job = S.some(v => v.S.sp.job === 'handel') ? 'kampf' : 'handel', L = SPECIES.filter(s => s.veh && s.at === 'w' && s.ep.includes(t.ep) && s.job === job); if (L.length) { const s = pick(L), v = buildVehicle(t, s), h1 = findB(t, 'hafen'); if (v && h1) { v.x = h1.x + .5; v.y = h1.y + .5; t.wood -= 14; logEv(`Stapellauf in ${t.name}: ${s.name}.`, t.x, t.y); } } } } }
+  updPirates(); for (const t of W.towns) { updMines(t); updHomes(t); if (t.cnt?.hafen && !t.siege) { const S = (t.veh || []).filter(v => v.S.sp.at === 'w'); if (S.length < 1 + (t.pop > 30) + (t.pop > 60) && t.wood > 24 && Math.random() < .03) { const job = S.some(v => v.S.sp.job === 'handel') && kriegszeit(t) ? 'kampf' : 'handel', L = SPECIES.filter(s => s.veh && s.at === 'w' && s.ep.includes(t.ep) && s.job === job); if (L.length) { const s = pick(L), v = buildVehicle(t, s), h1 = findB(t, 'hafen'); if (v && h1) { v.x = h1.x + .5; v.y = h1.y + .5; t.wood -= 14; logEv(`Stapellauf in ${t.name}: ${s.name}.`, t.x, t.y); } } } } }
   for (const r of W.realms.slice()) { updColonies(r); updCivil(r); }
 }
 

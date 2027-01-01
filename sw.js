@@ -1,6 +1,6 @@
 // Von bauen.js erzeugt. Hält das ganze Spiel offline bereit. Eine neue Fassung wird erst
 // vollständig geladen und geprüft, dann übernimmt sie, sobald app.js es erlaubt.
-const FASSUNG = 'fbe23925e38d64f7', DATEIEN = {
+const FASSUNG = '320b47318287058e', DATEIEN = {
  "js/anlagen.js": "fd61799db5e4bd7f",
  "js/auftraege.js": "24d8626b7f02d97c",
  "js/bahn.js": "42f76774183e0883",
@@ -19,12 +19,13 @@ const FASSUNG = 'fbe23925e38d64f7', DATEIEN = {
  "js/epochen.js": "907dbb9fcd464a09",
  "js/europa-daten.js": "677e5cccb82f19d4",
  "js/europa.js": "d2fa1eb85624bc6e",
- "js/extras.js": "d2fbb5e040cc0d79",
+ "js/extras.js": "a28a09e030105419",
  "js/fahrzeuge.js": "06151458c80ced6d",
  "js/fluss.js": "4648bda016103c9b",
  "js/forschung.js": "5b37c635807c9711",
  "js/freikampf.js": "2b10fd0ad93052cb",
  "js/freizeit.js": "6ef78a7c35075662",
+ "js/frieden.js": "d992b74278f02ea2",
  "js/gebiete.js": "6fe55ef789b1747f",
  "js/gegenstaende.js": "262309d414d2e441",
  "js/geo.js": "38da767068aaca29",
@@ -52,15 +53,15 @@ const FASSUNG = 'fbe23925e38d64f7', DATEIEN = {
  "js/sichern.js": "440fde0cec7d2624",
  "js/siedeln.js": "b14e6587e3d4b504",
  "js/siege.js": "ecb81989fd28dcb2",
- "js/sim.js": "0991d2eddb09f477",
- "js/society.js": "d896a71bc71eaa44",
+ "js/sim.js": "4423839ffab6e86d",
+ "js/society.js": "8958cb030103dabd",
  "js/stadtplan.js": "c35fb078765cace8",
  "js/texturen.js": "408265805827732f",
  "js/tiere.js": "ca8f4481ef92f1b5",
  "js/tools.js": "3064e65a307fc061",
  "js/truppen.js": "826d335417050efa",
  "js/tutorial.js": "e2e1932e92a21b0f",
- "js/ui.js": "bcd322cbceb6adeb",
+ "js/ui.js": "5ce97feda998c2e8",
  "js/verkehr.js": "711ee0a6b49ec470",
  "js/verliese.js": "18a95245bc9f4b6c",
  "js/vielfalt.js": "0ad46c6c3f4ea516",
@@ -82,8 +83,8 @@ const FASSUNG = 'fbe23925e38d64f7', DATEIEN = {
  "schrift/pixelify.woff2": "4a5633a0c9c1b73a",
  "manifest.webmanifest": "88b7816f80e12b03",
  "css/schrift.css": "24d3d1fcc31cb1e0",
- "js/app.js": "596d5fb0bea4c981",
- "index.html": "b72c8814555a8d3e"
+ "js/app.js": "984dad0ea0f83276",
+ "index.html": "e6fd21307a139c90"
 };
 const VOR = 'welten-', LAGER = VOR + FASSUNG, WURZEL = new URL('./', self.location).pathname;
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
