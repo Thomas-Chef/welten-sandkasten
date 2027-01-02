@@ -76,7 +76,7 @@ function maleWaffe(d, X, Y, dir, k, seit, schwung) {
 }
 const P2 = v => Math.round(v);
 function zeichneAusruestung(c, sx, sy, w, h, lift, lu, k) { // aus render.js, je Figur
-  const dir = c.dir < 0 ? -1 : 1, t = W.t - (c.at ?? -9), s = t >= 0 && t < .24 ? 1 - t / .24 : 0; if (c.it.a && cam.z > 1.3) { const d = itemOf(c.it.a); if (d?.g === 'shield') { const q = 5.4 * k; g.save(); g.translate(sx - dir * w * .3 + lu, sy - h * .52 - lift); if (dir < 0) g.scale(-1, 1); g.drawImage(glyph(d.g, d.c), -q / 2, 0, q, q); g.restore(); } }
+  const dir = c.dir < 0 ? -1 : 1, t = W.t - (c.at ?? -9), s = t >= 0 && t < .24 ? 1 - t / .24 : 0; if (c.it.a && cam.z > 1.3) { const d = itemOf(c.it.a); if (d?.g === 'shield') { const q = 6.4 * k; g.save(); g.translate(sx - dir * w * .3 + lu, sy - h * .52 - lift); if (dir < 0) g.scale(-1, 1); g.drawImage(itemBild(d), -q / 2, 0, q, q); g.restore(); } }
   if (c.it.w && cam.z > .85) { const d = itemOf(c.it.w); if (d) maleWaffe(d, sx + dir * w * .2 + lu, sy - h * .36 - lift, dir, k, 0, s); }
 }
 
