@@ -78,7 +78,7 @@ function updRealms() {
   W.realms ||= []; W.faiths ||= [];
   for (const t of W.towns) if (!realm(t.rid)) newRealm(t);
   for (const r of W.realms.slice()) {
-    const L = realmTowns(r); if (!L.length) { endRealm(r); continue; } if (!L.some(t => t.id === r.cap)) moveCapital(r); const c = town(r.cap); if (!c) continue; if (c.ep !== r.ep) { r.ep = c.ep; if (!r.lnd) r.name = realmName(c); }
+    const L = realmTowns(r); if (!L.length) { endRealm(r); continue; } if (!L.some(t => t.id === r.cap)) moveCapital(r); const c = town(r.cap); if (!c) continue; if (c.ep !== r.ep) { r.ep = c.ep; if (!r.lnd && !r.eigenN) r.name = realmName(c); }
     r.pop = L.reduce((a, t) => a + (t.pop || 0), 0); const hap = L.reduce((a, t) => a + t.happy * t.pop, 0) / Math.max(1, r.pop); r.stab = clamp(r.stab + (hap - r.stab) * .01, 0, 100);
     for (const t of L) if (t !== c) { const x = Math.min(t.gold * .01, .3); t.gold -= x; c.gold += x; if (t.happy < 28 && r.stab < 45 && Math.random() < .004) secede(t, 'Unzufriedenheit'); }
     if (r.plot) { r.plot.prog += rnd(.6, 1.5) * (r.stab < 45 ? 1.5 : 1); r.plot.seen = r.plot.prog > 45; if (Math.random() < .0022 + r.stab * .00005) exposePlot(r); else if (r.plot.prog >= 100) finishPlot(r); } else if (W.t > 60 && !(r.player && Math.random() < .5) && Math.random() < .0011 + (50 - Math.min(50, r.stab)) * .00012) startPlot(r);

@@ -1,6 +1,6 @@
 // Von bauen.js erzeugt. Hält das ganze Spiel offline bereit. Eine neue Fassung wird erst
 // vollständig geladen und geprüft, dann übernimmt sie, sobald app.js es erlaubt.
-const FASSUNG = '320b47318287058e', DATEIEN = {
+const FASSUNG = 'e653df009ca3b1d9', DATEIEN = {
  "js/anlagen.js": "fd61799db5e4bd7f",
  "js/auftraege.js": "24d8626b7f02d97c",
  "js/bahn.js": "42f76774183e0883",
@@ -46,7 +46,7 @@ const FASSUNG = '320b47318287058e', DATEIEN = {
  "js/neuland.js": "c88ba2ce82e75516",
  "js/pixel.js": "23ca4f1ca589808c",
  "js/platz.js": "0f9c66cbb212bb83",
- "js/politics.js": "f638452f85e35364",
+ "js/politics.js": "2e9e5bf9ea7db0d3",
  "js/render.js": "a09537e01cd3dfe7",
  "js/richtung.js": "58cc49995d84949e",
  "js/settings.js": "d8d112450836af9a",
@@ -61,12 +61,13 @@ const FASSUNG = '320b47318287058e', DATEIEN = {
  "js/tools.js": "3064e65a307fc061",
  "js/truppen.js": "826d335417050efa",
  "js/tutorial.js": "e2e1932e92a21b0f",
- "js/ui.js": "5ce97feda998c2e8",
+ "js/ui.js": "5e124a84f1f24670",
  "js/verkehr.js": "711ee0a6b49ec470",
  "js/verliese.js": "18a95245bc9f4b6c",
  "js/vielfalt.js": "0ad46c6c3f4ea516",
  "js/viertel.js": "7d1c7c328a83da67",
  "js/waffen.js": "001f793b06aa972c",
+ "js/wandel.js": "9a5fec0a9cc0420d",
  "js/wesen.js": "6afc00e6c74d49ad",
  "js/wirtschaft.js": "54487fafc05825dd",
  "js/world.js": "f820625948568aaa",
@@ -83,8 +84,8 @@ const FASSUNG = '320b47318287058e', DATEIEN = {
  "schrift/pixelify.woff2": "4a5633a0c9c1b73a",
  "manifest.webmanifest": "88b7816f80e12b03",
  "css/schrift.css": "24d3d1fcc31cb1e0",
- "js/app.js": "984dad0ea0f83276",
- "index.html": "e6fd21307a139c90"
+ "js/app.js": "61ca516da09c818e",
+ "index.html": "b059146298a46468"
 };
 const VOR = 'welten-', LAGER = VOR + FASSUNG, WURZEL = new URL('./', self.location).pathname;
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
