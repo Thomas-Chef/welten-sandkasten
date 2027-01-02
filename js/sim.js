@@ -66,8 +66,8 @@ function updCreature(c, dt) {
   const S = c.S, s = S.sp, ctl = c.id === W.ctl; c.atk = (c.atk || 0) - dt; if (c.hitT > 0) c.hitT -= dt; if (c.mv > 0) c.mv -= dt; if (c.lunge > 0) c.lunge -= dt; if (c.shield > 0) c.shield -= dt; if (c.slow > 0) c.slow -= dt;
   if (W.rules.age && !S.f.has('immortal')) { c.age += dt / YEAR; if (c.age > S.life && !ctl) return kill(c, 'Altersschwäche'); } else if (c.age < s.life * .3) c.age += dt / YEAR;
   const i = idx(c.x, c.y), wa = isWater(i); if (wa && !S.fly && !S.swim && W.H[i] < SEA && !aufWeg(i) && !schwimmt(c)) { c.hp -= 3.5 * dt; if (c.hp <= 0) return kill(c, 'ertrunken'); } if (!wa && !S.land && W.over[i] !== OV.ice) { c.hp -= 5 * dt; if (c.hp <= 0) return kill(c, 'auf dem Trockenen'); }
-  if (W.fire[i] && !S.fly && !S.f.has('fireproof')) c.burn = Math.max(c.burn || 0, 1.5); if (W.over[i] === OV.lava && !S.fly && !S.f.has('fireproof')) { c.hp -= 25 * dt; c.burn = 2; }
-  if (c.burn > 0) { c.burn -= dt; c.hp -= 5 * dt; if (wa) c.burn = 0; if (c.hp <= 0) return kill(c, 'verbrannt'); } if (c.poi > 0) { c.poi -= dt; c.hp -= 3 * dt; if (c.hp <= 0) return kill(c, 'vergiftet'); }
+  if (W.fire[i] && !S.fly && !S.f.has('fireproof')) c.burn = Math.max(c.burn || 0, 3); if (W.over[i] === OV.lava && !S.fly && !S.f.has('fireproof')) { c.hp -= 25 * dt; c.burn = 2; }
+  if (c.burn > 0) { c.burn -= dt; c.hp -= (s.veh ? 5 : 4.5 + Math.min(S.hp, 400) * .05) * dt; if (wa) c.burn = 0; if (c.hp <= 0) return kill(c, 'verbrannt'); } if (c.poi > 0) { c.poi -= dt; c.hp -= 3 * dt; if (c.hp <= 0) return kill(c, 'vergiftet'); }
   if (S.f.has('sick')) { c.hp -= .5 * dt; if (c.hp <= 0) return kill(c, 'Krankheit'); if (Math.random() < .12 * dt) { const o = nearest(c.x, c.y, 1.6, o => o !== c && !o.S.f.has('sick') && !o.S.f.has('immune')); if (o) giveTrait(o, 'Pest'); } if (Math.random() < .018 * dt) { c.tr = c.tr.filter(t => t !== 'Pest'); restat(c); } }
   if (c.hp < S.hp && c.hun < 70) c.hp = Math.min(S.hp, c.hp + dt * (S.f.has('regen') ? 6 : .35 + S.hp * .004));
   if (S.f.has('green') && Math.random() < .3 * dt) autoPlant(i, 3);
